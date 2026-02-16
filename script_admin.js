@@ -64,6 +64,10 @@ function renderizarMenuPrincipal() {
                 <i class="fa-solid fa-store text-purple-500 mb-2 block text-xl group-hover:scale-110 transition"></i>
                 <span class="text-[9px] font-black uppercase text-zinc-500">E-Shop</span>
             </button>
+            <button onclick="verGestionTorneos()" class="glass p-6 rounded-3xl border-orange-500/20 text-center hover:border-orange-500 transition-all group">
+                <i class="fa-solid fa-trophy text-orange-500 mb-2 block text-xl group-hover:scale-110 transition"></i>
+                <span class="text-[9px] font-black uppercase text-zinc-500">Torneos</span>
+             </button>
             <button onclick="alert('Próximamente')" class="glass p-6 rounded-3xl border-white/20 text-center hover:border-white transition-all group">
                 <i class="fa-solid fa-users text-white mb-2 block text-xl group-hover:scale-110 transition"></i>
                 <span class="text-[9px] font-black uppercase text-zinc-500">Staff</span>
