@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delta Digital - Panel Master</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { background-color: #000; color: #fff; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); }
+        .fade-in { animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-10 flex flex-col items-center">
+
+    <section id="section-login" class="max-w-md w-full mt-20 fade-in">
+        <div class="glass p-10 rounded-[3.5rem] border border-white/10 shadow-2xl text-center">
+            <h1 class="text-3xl font-black italic uppercase tracking-tighter mb-2">Staff <span class="text-lime-400">Access</span></h1>
+            <p class="text-zinc-500 text-[10px] font-bold uppercase tracking-[0.3em] mb-10">Delta Digital System</p>
+            
+            <div class="space-y-4">
+                <input type="text" id="staff-user" placeholder="Usuario" class="w-full bg-black border border-white/10 p-5 rounded-2xl outline-none focus:border-lime-400 font-bold transition-all text-white">
+                <input type="password" id="staff-pass" placeholder="Contraseña" class="w-full bg-black border border-white/10 p-5 rounded-2xl outline-none focus:border-lime-400 font-bold transition-all text-white">
+                
+                <button onclick="intentarLogin()" class="w-full bg-white text-black py-5 rounded-3xl font-black uppercase text-[11px] tracking-widest hover:bg-lime-400 transition-all shadow-xl">
+                    Entrar al Panel
+                </button>
+
+                <a href="index.html" class="block w-full text-zinc-600 py-4 font-bold uppercase text-[9px] tracking-widest hover:text-white transition-all">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> Volver al Inicio
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="section-admin" class="max-w-6xl w-full hidden fade-in">
+        <div id="view-admin"></div>
+        <div id="contenedor-tablas-admin" class="mt-10"></div>
+    </section>
+
+    <div id="modal-datos" class="fixed inset-0 bg-black/90 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div id="contenido-modal-datos" class="w-full max-w-lg"></div>
+    </div>
+
+    <script src="script_admin.js"></script>
+
+</body>
+</html>
+<script src="script_admin.js"></script>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym & Training | XPadel Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap');
+        body { font-family: 'Outfit', sans-serif; }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.95)), 
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop'); /* Imagen de Gym Pro */
+            background-size: cover; background-position: center; background-attachment: fixed;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Colores específicos para el Gym */
+        .text-gym { color: #22d3ee; } /* Cian */
+        .bg-gym { background-color: #22d3ee; }
+        .border-gym { border-color: rgba(34, 211, 238, 0.3); }
+    </style>
+</head>
+<body class="hero-bg text-white min-h-screen">
+
+    <nav class="p-6 flex justify-between items-center max-w-7xl mx-auto">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-cyan-400 rounded-xl flex items-center justify-center rotate-3 shadow-lg shadow-cyan-400/20">
+                <i class="fa-solid fa-dumbbell text-black text-xl"></i>
+            </div>
+            <h1 class="text-xl font-black uppercase italic text-white">XPadel <span class="text-cyan-400">Gym</span></h1>
+        </div>
+        <a href="index.html" class="text-[10px] font-black uppercase tracking-widest border border-white/10 px-6 py-3 rounded-xl hover:bg-white hover:text-black transition-all">
+            <i class="fa-solid fa-arrow-left mr-2"></i> Volver al Club
+        </a>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-10">
+        <div id="view-modulo" class="fade-in">
+            </div>
+    </main>
+
+    <div id="modal-datos" class="fixed inset-0 z-[200] hidden flex items-center justify-center bg-black/95 p-4 backdrop-blur-xl">
+        <div id="contenido-modal-datos" class="w-full max-w-md">
+            </div>
+    </div>
+
+    <script src="script_gym.js"></script>
+    
+    
+    <script>
+        // Al cargar la página, despertamos al script del gym
+        window.onload = function() {
+            if (typeof renderizarModuloGym === "function") {
+                renderizarModuloGym();
+            } else {
+                console.error("No se encontró la función renderizarModuloGym en script_gym.js");
+            }
+        };
+
+        // Funciones de utilidad que tu script podría usar
+        function cerrarModal() {
+            document.getElementById('modal-datos').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
